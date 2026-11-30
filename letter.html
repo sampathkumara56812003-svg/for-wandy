@@ -11,7 +11,7 @@
     <h2>A Letter, Just For You 💌</h2>
     <p id="envHint" class="subtitle">Tap the envelope to open 💌</p>
 
-    <div id="envelope" class="envelope-scene">
+    <div id="envelope" class="envelope-scene" onclick="this.classList.toggle('open');document.getElementById('envHint').textContent=this.classList.contains('open')?'Tap again to close 💌':'Tap the envelope to open 💌'">
       <div class="envelope-visual" aria-hidden="true">
         <div class="env-body"></div>
         <div class="env-flap"></div>
