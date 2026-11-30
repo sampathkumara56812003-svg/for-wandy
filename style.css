@@ -37,7 +37,10 @@ h2{font-family:'Dancing Script',cursive;font-size:clamp(30px,5vw,44px);color:#7b
 .controls button{padding:11px 20px;border-radius:999px;border:none;background:#4a1942;color:#fff;font-weight:600;cursor:pointer}
 .controls button.light{background:#fff;color:#4a1942;border:1px solid #ffb3c6}
 .caption{font-family:'Dancing Script',cursive;font-size:28px;margin-top:16px;color:#9d0208}
-.stitch{display:block;width:min(190px,52vw);margin:14px auto 4px;border-radius:26px;box-shadow:0 16px 38px rgba(59,130,246,.35);cursor:pointer;animation:floaty 3.2s ease-in-out infinite;transition:transform .2s}
+.stitch-wrap{position:relative;width:min(240px,64vw);margin:14px auto 4px}
+.stitch{display:block;width:100%;border-radius:26px;box-shadow:0 16px 38px rgba(59,130,246,.35);cursor:pointer;animation:floaty 3.2s ease-in-out infinite;transition:transform .2s}
+.stitch-hotspot{position:absolute;left:36%;top:54%;width:31%;height:29%;background:rgba(255,107,157,.08);border:2px solid rgba(255,107,157,.55);border-radius:16px;cursor:pointer;z-index:3;animation:hotspotPulse 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes hotspotPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,157,.45)}50%{box-shadow:0 0 0 12px rgba(255,107,157,0)}}
 .stitch:hover{transform:scale(1.04)}
 .stitch-wiggle{animation:stitchWiggle .6s ease}
 @keyframes stitchWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.06)}75%{transform:rotate(6deg) scale(1.06)}}

@@ -9,8 +9,11 @@
 
   <section class="hero-card reveal visible letter-card">
     <h2>A Letter, Just For You 💌</h2>
-    <img id="stitchOpen" class="stitch" src="assets/stitch.png" alt="Cute Stitch holding your love letter — tap him to open it" title="Tap Stitch to open the letter">
-    <p class="stitch-hint">Stitch gawa oyata letter ekak thiyenawa — eyawa tap karanna! 👆💙</p>
+    <div class="stitch-wrap">
+      <img id="stitchOpen" class="stitch" src="assets/stitch.png" alt="Cute Stitch holding your love letter in his hands" title="Touch the letter in Stitch's hands">
+      <button id="stitchLetterHotspot" class="stitch-hotspot" type="button" aria-label="Touch the letter in Stitch's hands to open it"></button>
+    </div>
+    <p class="stitch-hint">Stitch ge athe thiyana letter eka touch karanna! 👆💌</p>
     <p id="envHint" class="subtitle">Tap Stitch or the envelope to open 💌</p>
 
     <div id="envelope" class="envelope-scene" role="button" tabindex="0" aria-label="Open the letter">
@@ -62,7 +65,10 @@
   scene.addEventListener('click', toggleLetter);
   btn.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); });
   var stitch = document.getElementById('stitchOpen');
-  if(stitch){ stitch.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); stitch.classList.remove('stitch-wiggle'); void stitch.offsetWidth; stitch.classList.add('stitch-wiggle'); }); }
+  function stitchWiggle(){ if(!stitch) return; stitch.classList.remove('stitch-wiggle'); void stitch.offsetWidth; stitch.classList.add('stitch-wiggle'); }
+  if(stitch){ stitch.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); stitchWiggle(); }); }
+  var hotspot = document.getElementById('stitchLetterHotspot');
+  if(hotspot){ hotspot.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); stitchWiggle(); }); }
   scene.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleLetter(); } });
 })();
 </script>
