@@ -37,6 +37,11 @@ h2{font-family:'Dancing Script',cursive;font-size:clamp(30px,5vw,44px);color:#7b
 .controls button{padding:11px 20px;border-radius:999px;border:none;background:#4a1942;color:#fff;font-weight:600;cursor:pointer}
 .controls button.light{background:#fff;color:#4a1942;border:1px solid #ffb3c6}
 .caption{font-family:'Dancing Script',cursive;font-size:28px;margin-top:16px;color:#9d0208}
+.stitch{display:block;width:min(190px,52vw);margin:14px auto 4px;border-radius:26px;box-shadow:0 16px 38px rgba(59,130,246,.35);cursor:pointer;animation:floaty 3.2s ease-in-out infinite;transition:transform .2s}
+.stitch:hover{transform:scale(1.04)}
+.stitch-wiggle{animation:stitchWiggle .6s ease}
+@keyframes stitchWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.06)}75%{transform:rotate(6deg) scale(1.06)}}
+.stitch-hint{font-weight:600;font-size:14px;color:#2563eb;margin:6px 0 2px;text-align:center}
 /* --- Letter page: fixed alignment (v2) --- */
 .letter-card{display:flex;flex-direction:column;align-items:center}
 .envelope-scene{width:min(560px,100%);margin:22px auto 0;cursor:pointer;display:flex;flex-direction:column;align-items:center}

@@ -9,7 +9,9 @@
 
   <section class="hero-card reveal visible letter-card">
     <h2>A Letter, Just For You 💌</h2>
-    <p id="envHint" class="subtitle">Tap the envelope to open 💌</p>
+    <img id="stitchOpen" class="stitch" src="assets/stitch.png" alt="Cute Stitch holding your love letter — tap him to open it" title="Tap Stitch to open the letter">
+    <p class="stitch-hint">Stitch gawa oyata letter ekak thiyenawa — eyawa tap karanna! 👆💙</p>
+    <p id="envHint" class="subtitle">Tap Stitch or the envelope to open 💌</p>
 
     <div id="envelope" class="envelope-scene" role="button" tabindex="0" aria-label="Open the letter">
       <div class="envelope-visual">
@@ -26,8 +28,8 @@
         <p>I wish I could turn back time and make everything right.</p>
         <p>Please forgive me if you can.</p>
         <p>I miss your smile, your happiness, and the beautiful moments we share.</p>
-        <p>You are special to me, WANDY. Always. mata samawenna mage panu patiyo adery godak ummmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmma. ❤️</p>
-        <p class="letter-sign">Mage Ammu,<br><strong>Forever Yours ❤️</strong></p>
+        <p>You are special to me, WANDY. Always. ❤️</p>
+        <p class="letter-sign">With all my love,<br><strong>Forever Yours ❤️</strong></p>
       </div>
     </div>
 
@@ -59,6 +61,8 @@
   }
   scene.addEventListener('click', toggleLetter);
   btn.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); });
+  var stitch = document.getElementById('stitchOpen');
+  if(stitch){ stitch.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); stitch.classList.remove('stitch-wiggle'); void stitch.offsetWidth; stitch.classList.add('stitch-wiggle'); }); }
   scene.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleLetter(); } });
 })();
 </script>
