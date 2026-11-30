@@ -76,7 +76,4 @@ if(vid){
   vid.addEventListener('pause',()=>{ if(toggle) toggle.textContent='▶ Play'; });
   if(mute) mute.addEventListener('click',()=>{ vid.muted=!vid.muted; mute.textContent=vid.muted?'🔇 Unmute':'🔊 Sound On'; });
 }
-
-// Envelope
-const env=document.getElementById('envelope');
-if(env){ env.addEventListener('click',()=>{ env.classList.toggle('open'); const h=document.getElementById('envHint'); if(h) h.textContent=env.classList.contains('open')?'Tap again to close 💌':'Tap the envelope to open 💌'; }); }
+// Envelope is handled by an inline script in letter.html (single handler, no double-toggle)

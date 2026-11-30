@@ -11,14 +11,14 @@
     <h2>A Letter, Just For You 💌</h2>
     <p id="envHint" class="subtitle">Tap the envelope to open 💌</p>
 
-    <div id="envelope" class="envelope-scene" onclick="this.classList.toggle('open');document.getElementById('envHint').textContent=this.classList.contains('open')?'Tap again to close 💌':'Tap the envelope to open 💌'">
-      <div class="envelope-visual" aria-hidden="true">
+    <div id="envelope" class="envelope-scene" role="button" tabindex="0" aria-label="Open the letter">
+      <div class="envelope-visual">
         <div class="env-body"></div>
         <div class="env-flap"></div>
         <div class="env-seal">💗</div>
       </div>
 
-      <div class="letter-paper">
+      <div class="letter-paper" id="letterPaper">
         <p><strong>My Dearest WANDY,</strong></p>
         <p>I know I may have hurt you, and I am truly sorry.</p>
         <p>I never wanted to make you sad. You are someone very special to me, and I don't want a small mistake to create distance between us.</p>
@@ -31,6 +31,7 @@
       </div>
     </div>
 
+    <button id="openLetterBtn" class="btn" type="button">💌 Open My Letter</button>
     <p class="subtitle letter-note">Open it slowly... every word in there is true. 🌸</p>
   </section>
 
@@ -43,4 +44,22 @@
   </section>
 </main>
 <script src="script.js"></script>
+<script>
+// Letter toggle — the ONLY handler (previous bug: two handlers toggled twice per tap, cancelling out)
+(function(){
+  var scene = document.getElementById('envelope');
+  var btn = document.getElementById('openLetterBtn');
+  var hint = document.getElementById('envHint');
+  function toggleLetter(){
+    scene.classList.toggle('open');
+    var isOpen = scene.classList.contains('open');
+    hint.textContent = isOpen ? 'Tap again to close 💌' : 'Tap the envelope to open 💌';
+    btn.textContent = isOpen ? '💌 Close My Letter' : '💌 Open My Letter';
+    if(isOpen){ setTimeout(function(){ document.getElementById('letterPaper').scrollIntoView({behavior:'smooth', block:'nearest'}); }, 450); }
+  }
+  scene.addEventListener('click', toggleLetter);
+  btn.addEventListener('click', function(e){ e.stopPropagation(); toggleLetter(); });
+  scene.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleLetter(); } });
+})();
+</script>
 </body></html>
