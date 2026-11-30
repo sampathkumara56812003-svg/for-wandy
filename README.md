@@ -16,7 +16,7 @@ No external music file is needed. A soft romantic melody is generated in-browser
 
 ## Assets note — please read
 - `assets/our-memory.mp4` — **your exact uploaded couple video, included unchanged (4.3 MB, with audio).** ✅
-- `assets/wandy-girl.png` — the anime-girl upload did **not** arrive with your message (only the video did), so a cute anime girl holding a pink heart was generated in the same style as a stand-in so the site is complete today. **To use your exact image:** just replace `assets/wandy-girl.png` with your file (keep the same name) — no code change needed.
+- `assets/wandy-girl.png` / `assets/wandy-photo.jpg` — **WANDY's real photo, as sent on 2026-11-30, shown on Page 1.** The original JPEG is kept as `wandy-photo.jpg`; `wandy-girl.png` is the same photo for the site's image path.
 
 ## Run locally
 Just open `index.html` in a browser. For best video behaviour, serve the folder:
